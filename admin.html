@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — KKC Jewellers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body class="auth-body dashboard-body admin-body">
+
+    <div class="auth-bg-motif"></div>
+
+    <!-- Admin Navbar -->
+    <nav class="dash-nav">
+        <a href="index.html" class="dash-logo">
+            <img src="logo_transparent.png" alt="KKC Jewellers" class="auth-logo-img small">
+        </a>
+        <div class="dash-nav-right">
+            <span class="admin-badge">Admin</span>
+            <span class="dash-nav-name" id="admin-name">—</span>
+            <button class="btn-logout" id="logout-btn">Log Out</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Stats Row -->
+        <div class="admin-stats-row">
+            <div class="admin-stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="users-count">—</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="today-date">—</div>
+                    <div class="stat-label">Today's Date</div>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="stat-icon">🏪</div>
+                <div class="stat-info">
+                    <div class="stat-number">KKC</div>
+                    <div class="stat-label">Admin Portal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Table Card -->
+        <div class="dash-card admin-table-card">
+            <div class="admin-table-header">
+                <h2 class="dash-card-title">Registered Users</h2>
+                <p class="admin-table-hint">Promote a user to admin: Firestore → users → [uid] → set
+                    <code>role: "admin"</code></p>
+            </div>
+
+            <div class="table-scroll">
+                <table class="admin-table" id="users-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-tbody">
+                        <tr>
+                            <td colspan="5" class="empty-row" id="table-loading">
+                                <span class="loading-dots">Loading
+                                    users<span>.</span><span>.</span><span>.</span></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- How to Promote Admin -->
+        <div class="dash-card admin-guide-card">
+            <h2 class="dash-card-title">How to Promote an Admin</h2>
+            <ol class="admin-guide-list">
+                <li>Go to <a href="https://console.firebase.google.com" target="_blank" rel="noopener">Firebase
+                        Console</a> → Firestore Database</li>
+                <li>Open the <strong>users</strong> collection</li>
+                <li>Click on the document for the user you want to promote</li>
+                <li>Edit the <code>role</code> field and set its value to <code>admin</code></li>
+                <li>That user will now be redirected to this Admin Panel on next login</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <script type="module" src="admin.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script>
+        // Set today's date in stats
+        const d = new Date();
+        document.getElementById("today-date").textContent =
+            d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    </script>
+</body>
+
+</html>

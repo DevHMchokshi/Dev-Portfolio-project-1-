@@ -1,0 +1,161 @@
+{
+    "name": "KKC Jewellers — Booking Webhook Flow",
+    "nodes": [
+        {
+            "parameters": {
+                "httpMethod": "POST",
+                "path": "56c25db7-4138-4286-a7b0-d248cb1b7eed",
+                "responseMode": "responseNode",
+                "options": {
+                    "responseCode": 200
+                }
+            },
+            "id": "webhook-test-node",
+            "name": "Webhook",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2,
+            "position": [
+                220,
+                380
+            ],
+            "webhookId": "56c25db7-4138-4286-a7b0-d248cb1b7eed"
+        },
+        {
+            "parameters": {
+                "jsCode": "const body = $input.item.json.body || $input.item.json;\n\nreturn {\n  json: {\n    \"Timestamp\": new Date().toLocaleString(),\n    \"First Name\": body.firstName || '',\n    \"Last Name\": body.lastName || '',\n    \"Full Name\": body.fullName || '',\n    \"Email\": body.email || '',\n    \"Phone\": body.phone || '',\n    \"Interest\": body.interest || '',\n    \"Preferred Date\": body.preferredDate || '',\n    \"Preferred Time\": body.preferredTime || '',\n    \"Budget\": body.budget || '',\n    \"Message\": body.message || '',\n    \"Source\": body.source || ''\n  }\n};"
+            },
+            "id": "code-node-extract",
+            "name": "Extract Booking Data",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                460,
+                380
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "append",
+                "documentId": {
+                    "__rl": true,
+                    "value": "",
+                    "mode": "list"
+                },
+                "sheetName": {
+                    "__rl": true,
+                    "value": "",
+                    "mode": "list"
+                },
+                "columns": {
+                    "mappingMode": "autoMapInputData",
+                    "value": {}
+                },
+                "options": {}
+            },
+            "id": "google-sheets-node",
+            "name": "Save to Google Sheets",
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.5,
+            "position": [
+                700,
+                260
+            ]
+        },
+        {
+            "parameters": {
+                "respondWith": "json",
+                "responseBody": "={\n  \"status\": \"success\",\n  \"message\": \"Booking received successfully!\"\n}",
+                "options": {
+                    "responseHeaders": {
+                        "entries": [
+                            {
+                                "name": "Access-Control-Allow-Origin",
+                                "value": "*"
+                            },
+                            {
+                                "name": "Access-Control-Allow-Methods",
+                                "value": "POST, OPTIONS"
+                            },
+                            {
+                                "name": "Access-Control-Allow-Headers",
+                                "value": "Content-Type"
+                            }
+                        ]
+                    }
+                }
+            },
+            "id": "respond-webhook-node",
+            "name": "Respond Success",
+            "type": "n8n-nodes-base.respondToWebhook",
+            "typeVersion": 1.1,
+            "position": [
+                940,
+                380
+            ]
+        },
+        {
+            "parameters": {
+                "sendTo": "={{ $json[\"Email\"] }}",
+                "subject": "✨ Booking Confirmed — KKC Jewellers",
+                "emailType": "html",
+                "html": "=<div style=\"font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; background: #FFFDF8; border: 1px solid #E8DCC8;\">\n  <div style=\"background: linear-gradient(135deg, #1a1210 0%, #2a1f1a 100%); padding: 40px 30px; text-align: center;\">\n    <h1 style=\"color: #C49A3C; font-size: 28px; margin: 0; letter-spacing: 2px;\">KKC JEWELLERS</h1>\n    <p style=\"color: #D4AF37; font-size: 12px; letter-spacing: 3px; margin-top: 8px;\">LEGACY OF PURITY SINCE 1912</p>\n  </div>\n  <div style=\"padding: 40px 30px;\">\n    <h2 style=\"color: #1a1210; font-size: 22px; margin-bottom: 8px;\">Thank You, {{ $json[\"First Name\"] }}!</h2>\n    <p style=\"color: #666; font-size: 15px; line-height: 1.7;\">We have received your consultation booking. Our team will reach out within <strong>24 hours</strong> to confirm your appointment.</p>\n    <div style=\"background: #F9F6F0; border: 1px solid #E8DCC8; border-radius: 8px; padding: 24px; margin: 24px 0;\">\n      <h3 style=\"color: #C49A3C; font-size: 14px; letter-spacing: 1px; margin: 0 0 16px 0;\">YOUR BOOKING DETAILS</h3>\n      <table style=\"width: 100%; font-size: 14px; color: #444;\">\n        <tr><td style=\"padding: 8px 0; font-weight: bold;\">Name:</td><td>{{ $json[\"Full Name\"] }}</td></tr>\n        <tr><td style=\"padding: 8px 0; font-weight: bold;\">Interest:</td><td>{{ $json[\"Interest\"] }}</td></tr>\n        <tr><td style=\"padding: 8px 0; font-weight: bold;\">Date:</td><td>{{ $json[\"Preferred Date\"] }}</td></tr>\n        <tr><td style=\"padding: 8px 0; font-weight: bold;\">Time:</td><td>{{ $json[\"Preferred Time\"] }}</td></tr>\n        <tr><td style=\"padding: 8px 0; font-weight: bold;\">Budget:</td><td>{{ $json[\"Budget\"] }}</td></tr>\n      </table>\n    </div>\n    <p style=\"color: #666; font-size: 14px; line-height: 1.7;\">To reach us sooner, call or WhatsApp:</p>\n    <p style=\"color: #444; font-size: 14px;\">📞 <strong>+91 82388 89999</strong> (Hardik Chokshi)</p>\n  </div>\n  <div style=\"background: #1a1210; padding: 24px 30px; text-align: center;\">\n    <p style=\"color: #C49A3C; font-size: 12px; letter-spacing: 1px; margin: 0;\">Keshavlal Kalidas Chokshi — Padra, Vadodara, Gujarat</p>\n    <p style=\"color: #666; font-size: 11px; margin-top: 8px;\">© 2026 KKC Jewellers</p>\n  </div>\n</div>",
+                "options": {}
+            },
+            "id": "email-customer-node",
+            "name": "Email Customer",
+            "type": "n8n-nodes-base.emailSend",
+            "typeVersion": 2.1,
+            "position": [
+                700,
+                500
+            ]
+        }
+    ],
+    "connections": {
+        "Webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Extract Booking Data",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Extract Booking Data": {
+            "main": [
+                [
+                    {
+                        "node": "Save to Google Sheets",
+                        "type": "main",
+                        "index": 0
+                    },
+                    {
+                        "node": "Email Customer",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Save to Google Sheets": {
+            "main": [
+                [
+                    {
+                        "node": "Respond Success",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "pinData": {},
+    "settings": {
+        "executionOrder": "v1"
+    },
+    "staticData": null,
+    "tags": [],
+    "triggerCount": 0
+}

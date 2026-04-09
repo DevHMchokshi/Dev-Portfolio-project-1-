@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account — KKC Jewellers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body class="auth-body dashboard-body">
+
+    <div class="auth-bg-motif"></div>
+
+    <!-- Dashboard Navbar -->
+    <nav class="dash-nav">
+        <a href="index.html" class="dash-logo">
+            <img src="logo_transparent.png" alt="KKC Jewellers" class="auth-logo-img small">
+        </a>
+        <div class="dash-nav-right">
+            <span class="dash-nav-name" id="dash-nav-name">—</span>
+            <button class="btn-logout" id="logout-btn">Log Out</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Welcome Card -->
+        <div class="dash-card dash-welcome">
+            <div class="dash-ornament">✦</div>
+            <h1 class="dash-greeting">Welcome back, <span id="dash-name">—</span></h1>
+            <p class="dash-subtitle">You're signed in to your KKC Jewellers account.</p>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="dash-card dash-profile">
+            <h2 class="dash-card-title">Your Profile</h2>
+            <div class="profile-grid">
+                <div class="profile-item">
+                    <span class="profile-label">Full Name</span>
+                    <span class="profile-value" id="profile-name">—</span>
+                </div>
+                <div class="profile-item">
+                    <span class="profile-label">Email Address</span>
+                    <span class="profile-value" id="profile-email">—</span>
+                </div>
+                <div class="profile-item">
+                    <span class="profile-label">Account Type</span>
+                    <span class="profile-value" id="profile-role">—</span>
+                </div>
+                <div class="profile-item">
+                    <span class="profile-label">Member Since</span>
+                    <span class="profile-value" id="profile-joined">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="dash-card dash-links">
+            <h2 class="dash-card-title">Explore</h2>
+            <div class="dash-quick-links">
+                <a href="index.html#collections" class="dash-link-card">
+                    <div class="dash-link-icon">💍</div>
+                    <div>
+                        <div class="dash-link-name">Our Collections</div>
+                        <div class="dash-link-desc">Browse bridal, everyday & more</div>
+                    </div>
+                </a>
+                <a href="index.html#gold-rates" class="dash-link-card">
+                    <div class="dash-link-icon">✨</div>
+                    <div>
+                        <div class="dash-link-name">Today's Gold Rate</div>
+                        <div class="dash-link-desc">Live 24K & 22K gold prices</div>
+                    </div>
+                </a>
+                <a href="https://wa.me/918238889999" class="dash-link-card" target="_blank" rel="noopener">
+                    <div class="dash-link-icon">💬</div>
+                    <div>
+                        <div class="dash-link-name">Chat with Us</div>
+                        <div class="dash-link-desc">WhatsApp enquiry</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        import { requireAuth } from "./auth.js";
+
+        requireAuth((user, data) => {
+            const name = data.name || user.email;
+            document.getElementById("dash-name").textContent = name;
+            document.getElementById("dash-nav-name").textContent = name;
+            document.getElementById("profile-name").textContent = data.name || "—";
+            document.getElementById("profile-email").textContent = user.email;
+            document.getElementById("profile-role").textContent = data.role || "user";
+            document.getElementById("profile-joined").textContent = data.createdAt?.toDate
+                ? data.createdAt.toDate().toLocaleDateString("en-IN", {
+                    day: "2-digit", month: "long", year: "numeric"
+                })
+                : "—";
+        });
+    </script>
+    <script type="module" src="auth.js"></script>
+</body>
+
+</html>
